@@ -285,7 +285,7 @@ try{
   const redirect=hint=>{
     const state=rand(),nonce=rand();
     sessionStorage.setItem('oauth',JSON.stringify({state,nonce}));
-    location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:CLIENT,redirect_uri:location.origin+'/login.html',response_type:'id_token',scope:'openid email profile',...(typeof hint==='string'?{login_hint:hint}:{prompt:'select_account'}),state,nonce}));
+    location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:CLIENT,redirect_uri:location.origin+location.pathname.replace(/[^/]*$/,'')+'login.html',response_type:'id_token',scope:'openid email profile',...(typeof hint==='string'?{login_hint:hint}:{prompt:'select_account'}),state,nonce}));
   };
   $('btnGoogleAuth').onclick=()=>{
     if(!window.google?.accounts?.id||!('IdentityCredential' in window))return redirect();
